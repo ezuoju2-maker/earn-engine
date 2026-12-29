@@ -1,0 +1,97 @@
+#!/usr/bin/env node
+// Pull bounty targets from the edge worker, snapshot them, and keep a tracking
+// issue up to date. Designed to run unattended from GitHub Actions.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const WORKER = process.env.SCOUT_URL || 'https://minis-devshop.ezuoju6.workers.dev';
+const REPO = process.env.GITHUB_REPOSITORY || 'ezuoju2-maker/earn-engine';
+const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+const THRESHOLD = Number(process.env.EV_THREMHOLD || 80);
+const STATE = path.join(process.cwd(), 'data', 'targets', 'seen.json');
+
+async function api(p, method = 'GET', body) {
+  const r = await fetch(`https://api.github.com${p}`, {
+    method,
+    headers: {
+      authorization: `Bearer ${TOKEN}`,
+      accept: 'application/vnd.github+json',
+      'content-type': 'application/json'
+    },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!r.ok) throw new Error(`${method} ${p} -> ${r.status}`);
+  return r.json();
+}
+
+const loadSeen = () => {
+  try { return JSON.parse(fs.readFileSync(STATE, 'utf8')); } catch { return {}; }
+};
+
+async function main() {
+  // 1. scan at the edge (the worker holds the ranking logic)
+  const res = await fetch(`${WORKER}/scan`, { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`scout /scan -> ${res.status}`);
+  const data = await res.json();
+  const all = data.targets || [];
+  const top = all.filter(t => t.ev >= THRESHOLD);
+
+  // 2. snapshot
+  const dir = path.join(process.cwd(), 'data', 'bounties');
+  fs.mkdirSync(dir, { recursive: true });
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  fs.writeFileSync(path.join(dir, `bounties_${stamp}.json`), JSON.stringify(top, null, 2));
+  fs.writeFileSync(path.join(dir, 'latest.json'), JSON.stringify(top, null, 2));
+
+  const summary = top.slice(0, 8).map(t =>
+    `- EV ${t.ev} | $${t.amount} (cash ~$${t.cash}) | ${t.competition} competitors | ${t.title}`
+  ).join('\n');
+  console.log(`scanned ${all.length}, ${top.length} above EV ${THREMHOLD}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+      `\n## Bounty radar (${data.ts})\n\n${summary}\n`);
+  }
+
+  if (!TOKEN) return;
+
+  // 3. keep a tracker issue current
+  const [owner, repo] = REPO.split('/');
+  const title = '🎯 Bounty targets (auto-tracked)';
+  const body = [
+    'Ranked by expected cash = (amount × cash-out ratio) ÷ (1 + competition).',
+    'Amounts are corrected against the upstream issue — broker labels are often inflated.',
+    '',
+    '| EV | Amount | Cash-out | Comp. | Target |',
+    '|---:|---:|---:|---:|---|',
+    ...top.map(t => `| ${t.ev} | $${t.amount} | $${t.cash} | ${t.competition} | [${t.title.slice(0, 60)}](${t.url}) |`),
+    '',
+    '_Updated automatically on every radar run._'
+  ].join('\n');
+
+  const open = await api(`/repos/${owner}/${repo}/issues?state=open&labels=bounty-target&per_page=5`);
+  const tracker = open.find(i => i.title === title);
+
+  if (!tracker) {
+    const created = await api(`/repos/${owner}/${repo}/issues`, 'POST', { title, body, labels: ['bounty-target'] });
+    console.log('created tracker:', created.html_url);
+    return;
+  }
+  await api(`/repos/${owner}/${repo}/issues/${tracker.number}`, 'PATCH', { body });
+
+  // 4. comment only on genuinely new targets
+  const seen = loadSeen();
+  const fresh = top.filter(t => !seen[t.url]);
+  top.forEach(t => { seen[t.url] = { firstSeen: new Date().toISOString(), ev: t.ev }; });
+  fs.mkdirSync(path.dirname(STATE), { recursive: true });
+  fs.writeFileSync(STATE, JSON.stringify(seen, null, 2));
+
+  if (fresh.length) {
+    const msg = ['**New targets detected**', ''].concat(
+      fresh.map(t => `- EV ${t.ev} · $${t.amount} (cash ~$${t.cash}) · ${t.competition} competitors → ${t.url}`)
+    ).join('\n');
+    await api(`/repos/${owner}/${repo}/issues/${tracker.number}/comments`, 'POST', { body: msg });
+    console.log('commented:', fresh.length, 'new targets');
+  }
+}
+
+main().catch(e => { console.error('targets sync failed:', e.message); process.exit(1); });
