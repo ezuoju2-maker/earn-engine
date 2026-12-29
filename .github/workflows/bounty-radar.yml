@@ -1,0 +1,58 @@
+name: bounty-radar
+
+# Scans GitHub for open, claimable bounty issues and ranks them by expected cash.
+# Public repo => unlimited GitHub Actions minutes => this can run every 15 minutes for free.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: bounty-radar
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+
+      - name: Run bounty radar
+        id: radar
+        run: |
+          mkdir -p data/bounties
+          node scripts/bounty_radar.mjs > /tmp/radar.json 2>/tmp/radar.err || true
+          if [ -s /tmp/radar.json ]; then
+            cp /tmp/radar.json data/bounties/latest.json
+            # surface the best targets for the dashboard
+            node -e '
+              const fs=require("fs");
+              const d=JSON.parse(fs.readFileSync("/tmp/radar.json","utf8"));
+              const top=(d.top||[]).slice(0,5).map(t=>`${t.ev} EV | $${t.amount} | ${t.competition} comp | ${t.title}`).join("\n");
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY||"/dev/stdout","\n## Bounty radar ("+d.ts+")\n\n"+top+"\n");
+            ' || true
+          fi
+          cat /tmp/radar.err || true
+
+      - name: Commit snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/bounties/ || true
+          git diff --cached --quiet || git commit -m "radar: snapshot $(date -u +%FT%TZ)"
+          git push || true
+
+      - name: Open issue when a fresh high-value target appears
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/notify_targets.mjs || true
