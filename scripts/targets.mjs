@@ -46,7 +46,7 @@ async function main() {
   const summary = top.slice(0, 8).map(t =>
     `- EV ${t.ev} | $${t.amount} (cash ~$${t.cash}) | ${t.competition} competitors | ${t.title}`
   ).join('\n');
-  console.log(`scanned ${all.length}, ${top.length} above EV ${THREMHOLD}`);
+  console.log(`scanned ${all.length}, ${top.length} above EV ${THRESHOLD}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       `\n## Bounty radar (${data.ts})\n\n${summary}\n`);
@@ -54,43 +54,63 @@ async function main() {
 
   if (!TOKEN) return;
 
-  // 3. keep a tracker issue current
-  const [owner, repo] = REPO.split('/');
-  const title = '🎯 Bounty targets (auto-tracked)';
-  const body = [
-    'Ranked by expected cash = (amount × cash-out ratio) ÷ (1 + competition).',
-    'Amounts are corrected against the upstream issue — broker labels are often inflated.',
-    '',
-    '| EV | Amount | Cash-out | Comp. | Target |',
-    '|---:|---:|---:|---:|---|',
-    ...top.map(t => `| ${t.ev} | $${t.amount} | $${t.cash} | ${t.competition} | [${t.title.slice(0, 60)}](${t.url}) |`),
-    '',
-    '_Updated automatically on every radar run._'
-  ].join('\n');
+  // 3. keep a tracker issue current. Everything here is best-effort: the
+  //    scan and the snapshot are the valuable output, so a missing label or a
+  //    permissions problem must never fail the run.
+  try {
+    const [owner, repo] = REPO.split('/');
+    const title = '🎯 Bounty targets (auto-tracked)';
+    const body = [
+      'Ranked by expected cash = (amount × cash-out ratio) ÷ (1 + competition).',
+      'Amounts are corrected against the upstream issue — broker labels are often inflated.',
+      '',
+      '| EV | Amount | Cash-out | Comp. | Target |',
+      '|---:|---:|---:|---:|---|',
+      ...top.map(t => `| ${t.ev} | $${t.amount} | $${t.cash} | ${t.competition} | [${t.title.slice(0, 60)}](${t.url}) |`),
+      '',
+      '_Updated automatically on every radar run._'
+    ].join('\n');
 
-  const open = await api(`/repos/${owner}/${repo}/issues?state=open&labels=bounty-target&per_page=5`);
-  const tracker = open.find(i => i.title === title);
+    let tracker = null;
+    try {
+      const open = await api(`/repos/${owner}/${repo}/issues?state=open&labels=bounty-target&per_page=5`);
+      tracker = open.find(i => i.title === title);
+    } catch (e) {
+      console.log('tracker lookup skipped:', e.message);
+    }
 
-  if (!tracker) {
-    const created = await api(`/repos/${owner}/${repo}/issues`, 'POST', { title, body, labels: ['bounty-target'] });
-    console.log('created tracker:', created.html_url);
-    return;
-  }
-  await api(`/repos/${owner}/${repo}/issues/${tracker.number}`, 'PATCH', { body });
+    if (!tracker) {
+      try {
+        await api(`/repos/${owner}/${repo}/labels`, 'POST', {
+          name: 'bounty-target', color: '0e8a16', description: 'Ranked bounty targets'
+        });
+      } catch { /* label creation is optional */ }
+      try {
+        const created = await api(`/repos/${owner}/${repo}/issues`, 'POST', { title, body, labels: ['bounty-target'] });
+        console.log('created tracker:', created.html_url);
+      } catch (e) {
+        console.log('tracker issue not created:', e.message);
+      }
+      return;
+    }
+    await api(`/repos/${owner}/${repo}/issues/${tracker.number}`, 'PATCH', { body });
 
-  // 4. comment only on genuinely new targets
-  const seen = loadSeen();
-  const fresh = top.filter(t => !seen[t.url]);
-  top.forEach(t => { seen[t.url] = { firstSeen: new Date().toISOString(), ev: t.ev }; });
-  fs.mkdirSync(path.dirname(STATE), { recursive: true });
-  fs.writeFileSync(STATE, JSON.stringify(seen, null, 2));
+    // 4. comment only on genuinely new targets
+    const seen = loadSeen();
+    const fresh = top.filter(t => !seen[t.url]);
+    top.forEach(t => { seen[t.url] = { firstSeen: new Date().toISOString(), ev: t.ev }; });
+    fs.mkdirSync(path.dirname(STATE), { recursive: true });
+    fs.writeFileSync(STATE, JSON.stringify(seen, null, 2));
 
-  if (fresh.length) {
-    const msg = ['**New targets detected**', ''].concat(
-      fresh.map(t => `- EV ${t.ev} · $${t.amount} (cash ~$${t.cash}) · ${t.competition} competitors → ${t.url}`)
-    ).join('\n');
-    await api(`/repos/${owner}/${repo}/issues/${tracker.number}/comments`, 'POST', { body: msg });
-    console.log('commented:', fresh.length, 'new targets');
+    if (fresh.length) {
+      const msg = ['**New targets detected**', ''].concat(
+        fresh.map(t => `- EV ${t.ev} · $${t.amount} (cash ~$${t.cash}) · ${t.competition} competitors → ${t.url}`)
+      ).join('\n');
+      await api(`/repos/${owner}/${repo}/issues/${tracker.number}/comments`, 'POST', { body: msg });
+      console.log('commented:', fresh.length, 'new targets');
+    }
+  } catch (e) {
+    console.log('tracker update skipped:', e.message);
   }
 }
 
