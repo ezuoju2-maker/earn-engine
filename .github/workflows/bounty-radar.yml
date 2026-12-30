@@ -25,6 +25,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
 
+      - name: Run the radar with the workflow token
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/bounty_radar.mjs > data/bounties/last_run.json 2> data/bounties/last_run.err || true
+          cat data/bounties/last_run.err
+
       - name: Sync bounty targets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -34,13 +41,6 @@ jobs:
       # The local radar corrects inflated broker labels and follows repost bots
       # to the real upstream. It needs the same token, otherwise the anonymous
       # API (60 req/h per IP) silently truncates the scan.
-      - name: Run the radar with the workflow token
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          node scripts/bounty_radar.mjs > data/bounties/last_run.json 2> data/bounties/last_run.err || true
-          cat data/bounties/last_run.err
-
       # A daily briefing bounty is $250 and opens at 17:00Z. Detect it early so
       # the claim can be prepared before anyone else sees it.
       - name: Check for an unclaimed daily briefing bounty
