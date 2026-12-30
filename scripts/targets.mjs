@@ -7,7 +7,7 @@ import path from 'node:path';
 const WORKER = process.env.SCOUT_URL || 'https://minis-devshop.ezuoju6.workers.dev';
 const REPO = process.env.GITHUB_REPOSITORY || 'ezuoju2-maker/earn-engine';
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-const THRESHOLD = Number(process.env.EV_THREMHOLD || 80);
+const THRESHOLD = Number(process.env.EV_THRESHOLD || 80);
 const STATE = path.join(process.cwd(), 'data', 'targets', 'seen.json');
 
 async function api(p, method = 'GET', body) {
@@ -29,11 +29,29 @@ const loadSeen = () => {
 };
 
 async function main() {
-  // 1. scan at the edge (the worker holds the ranking logic)
-  const res = await fetch(`${WORKER}/scan`, { headers: { accept: 'application/json' } });
-  if (!res.ok) throw new Error(`scout /scan -> ${res.status}`);
-  const data = await res.json();
-  const all = data.targets || [];
+  // 1. Prefer the local radar: it corrects inflated broker labels and follows
+  //    repost bots to the real upstream issue, which the edge worker does not.
+  //    Fall back to the worker when the local scan is missing or partial.
+  let all = [];
+  let source = 'worker';
+  const localPath = path.join(process.cwd(), 'data', 'bounties', 'last_run.json');
+  try {
+    const local = JSON.parse(fs.readFileSync(localPath, 'utf8'));
+    if (local && Array.isArray(local.top) && local.top.length) {
+      all = local.top.map(t => ({
+        ev: t.ev, amount: t.amount, cash: t.cash, competition: t.competition,
+        title: t.title, url: t.url
+      }));
+      source = 'local';
+    }
+  } catch { /* fall through to the worker */ }
+
+  if (!all.length) {
+    const res = await fetch(`${WORKER}/scan`, { headers: { accept: 'application/json' } });
+    if (!res.ok) throw new Error(`scout /scan -> ${res.status}`);
+    const data = await res.json();
+    all = data.targets || [];
+  }
   const top = all.filter(t => t.ev >= THRESHOLD);
 
   // 2. snapshot
@@ -46,7 +64,7 @@ async function main() {
   const summary = top.slice(0, 8).map(t =>
     `- EV ${t.ev} | $${t.amount} (cash ~$${t.cash}) | ${t.competition} competitors | ${t.title}`
   ).join('\n');
-  console.log(`scanned ${all.length}, ${top.length} above EV ${THRESHOLD}`);
+  console.log(`scanned ${all.length} (${source}), ${top.length} above EV ${THRESHOLD}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       `\n## Bounty radar (${data.ts})\n\n${summary}\n`);
@@ -68,8 +86,8 @@ async function main() {
       '|---:|---:|---:|---:|---|',
       ...top.map(t => `| ${t.ev} | $${t.amount} | $${t.cash} | ${t.competition} | [${t.title.slice(0, 60)}](${t.url}) |`),
       '',
-      '_Updated automatically on every radar run._'
-    ].join('\n');
+      '_Updated automatically on every radar runn._'
+    ].join('œn');
 
     let tracker = null;
     try {
@@ -81,14 +99,14 @@ async function main() {
 
     if (!tracker) {
       try {
-        await api(`/repos/${owner}/${repo}/labels`, 'POST', {
+        await api(`/repos/${owner}/${repo}/labels', 'POST', {
           name: 'bounty-target', color: '0e8a16', description: 'Ranked bounty targets'
         });
       } catch { /* label creation is optional */ }
       try {
-        const created = await api(`/repos/${owner}/${repo}/issues`, 'POST', { title, body, labels: ['bounty-target'] });
+        const created = await api(`/repos/${owner}/${repo}/issues', 'POST', { title, body, labels: ['bounty-target'] });
         console.log('created tracker:', created.html_url);
-      } catch (e) {
+      } catch (e){
         console.log('tracker issue not created:', e.message);
       }
       return;
