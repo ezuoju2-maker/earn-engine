@@ -237,6 +237,13 @@ async function resolveTrueSource(owner, repo, number, depth = 0) {
   const issue = await gh(`/repos/${owner}/${repo}/issues/${number}`);
   if (!issue || !issue.title) return null;
   const own = parseUpstreamAmount(issue.title, issue.body || '');
+  // A broker mirror stays open after the upstream bounty is closed or already
+  // assigned, so the mirror keeps looking claimable. Record the upstream state
+  // with the amount and let the caller drop the target.
+  if (own) {
+    own.upstreamState = issue.state;
+    own.upstreamAssignee = (issue.assignees || []).length > 0;
+  }
   if (depth >= 2) return own;
   // A repost carries the original link in its body. If it points at a different
   // issue, that issue's number is the authority on the amount.
@@ -266,6 +273,8 @@ async function correctTopAmounts(items) {
     if (!real) return;
     it.real_amount = Number(real.amount.toFixed(2));
     it.real_unit = real.unit;
+    if (real.upstreamState && real.upstreamState !== 'open') it.deadUpstream = 'state:' + real.upstreamState;
+    else if (real.upstreamAssignee) it.deadUpstream = 'assigned';
     it.listed_amount = it.amount;
     it.amount = real.amount;
     it.inflated = real.amount < it.listed_amount;
@@ -292,6 +301,10 @@ async function main() {
   // Correct inflated broker labels against the real upstream payout.
   await correctTopAmounts(all);
   all.sort((a, b) => b.ev - a.ev);
+  // Drop targets whose upstream bounty is already closed or taken.
+  for (let i = all.length - 1; i >= 0; i--) {
+    if (all[i].deadUpstream) all.splice(i, 1);
+  }
 
   const top = all.slice(0, 40).map(it => ({
     ev: Number(it.ev.toFixed(1)),
