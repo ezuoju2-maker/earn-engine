@@ -77,15 +77,13 @@ function parseBrokerRef(body) {
   // The body carries several GitHub links: a broker-mirror link, then the real
   // upstream issue link on a "Link: https://github.com/owner/repo/issues/N" line.
   // Prefer the explicit "Link:" line; fall back to the first issue URL that is
-  // not the broker repo itself.
+  // including broker repos that are themselves reposts.
   const linkLine = /Link:\s*https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)/.exec(body || '');
   if (linkLine) {
-    if (linkLine[1] === 'zhangjiayang6835-cyber') return null;
     return { owner: linkLine[1], repo: linkLine[2], number: Number(linkLine[3]) };
   }
   const m = /https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)/.exec(body || '');
   if (!m) return null;
-  if (m[1] === 'zhangjiayang6835-cyber') return null;
   return { owner: m[1], repo: m[2], number: Number(m[3]) };
 }
 
@@ -259,8 +257,12 @@ async function resolveTrueSource(owner, repo, number, depth = 0) {
 async function correctTopAmounts(items) {
   const top = items.slice(0, 12);
   await Promise.all(top.map(async it => {
-    if (!it.upstream) return;
-    const real = await resolveTrueSource(it.upstream.owner, it.upstream.repo, it.upstream.number);
+    const src = it.upstream || (it.brokerUrl ? (() => {
+      const m = /\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)/.exec(it.brokerUrl);
+      return m ? { owner: m[1], repo: m[2], number: Number(m[3]) } : null;
+    })() : null);
+    if (!src) return;
+    const real = await resolveTrueSource(src.owner, src.repo, src.number);
     if (!real) return;
     it.real_amount = Number(real.amount.toFixed(2));
     it.real_unit = real.unit;
