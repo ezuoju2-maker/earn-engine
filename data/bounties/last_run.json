@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-30T17:59:23.011Z",
+  "ts": "2026-12-30T23:30:26.640Z",
   "total": 132,
   "auth": "token",
   "top": [
@@ -172,20 +172,6 @@
       "upstream": null
     },
     {
-      "ev": 202.5,
-      "amount": 250,
-      "cash": 202.5,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 0,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "Bounty Scout 简报 2026-12-30",
-      "url": "https://github.com/laymanzzh/bounty-scout/issues/12",
-      "upstream": null
-    },
-    {
       "ev": 198.7,
       "amount": 150,
       "cash": 124.2,
@@ -338,6 +324,20 @@
       "title": "[Bounty] [BOUNTY $250] hashgraph/guardian#7696 — [BOUNTY PROPOSAL] Arabic documentation g",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4540",
       "upstream": "hashgraph/guardian#7696"
+    },
+    {
+      "ev": 119.1,
+      "amount": 250,
+      "cash": 202.5,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 2,
+      "claimed": true,
+      "ourFork": false,
+      "opire": false,
+      "title": "Bounty Scout 简报 2026-12-30",
+      "url": "https://github.com/laymanzzh/bounty-scout/issues/12",
+      "upstream": null
     },
     {
       "ev": 119.1,
