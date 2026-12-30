@@ -1,5 +1,5 @@
 {
-  "ts": "2026-12-30T06:43:10.160Z",
+  "ts": "2026-12-30T06:58:33.291Z",
   "total": 133,
   "auth": "token",
   "top": [
@@ -58,20 +58,6 @@
       "title": "[Bounty] [BOUNTY $400] bad-antics/lateralus-lang#3060 — [bounty] package-registry-mvp",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4598",
       "upstream": "bad-antics/lateralus-lang#3060"
-    },
-    {
-      "ev": 507.5,
-      "amount": 875,
-      "cash": 685.13,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 1,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $875] zhangjiayang6835-cyber/bounty-plaza#4536 — [Bounty] Bounty P1 (25 ",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4555",
-      "upstream": null
     },
     {
       "ev": 388.8,
@@ -562,6 +548,20 @@
       "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#62 — [BOUNTY][Docs] Arabic (ar) README (",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4552",
       "upstream": "liana-banyan/librarian-mcp#62"
+    },
+    {
+      "ev": 62.1,
+      "amount": 75,
+      "cash": 62.1,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 0,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#61 — [BOUNTY][Docs] Simplified Chinese R",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4542",
+      "upstream": "liana-banyan/librarian-mcp#61"
     }
   ]
 }
