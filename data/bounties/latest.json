@@ -1,21 +1,5 @@
 [
   {
-    "ev": 2833.3,
-    "amount": 5000,
-    "cash": 3825,
-    "competition": 1,
-    "title": "[Bounty] [BOUNTY $5000] tenstorrent/tt-metal#69121 — [Bounty $5k] Multicore FP32 variance",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4527"
-  },
-  {
-    "ev": 1530,
-    "amount": 2000,
-    "cash": 1530,
-    "competition": 0,
-    "title": "[Bounty] [BOUNTY $2000] tenstorrent/tt-metal#65437 — [Bounty $2,000] Restore OpenVLA exec",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4526"
-  },
-  {
     "ev": 626.4,
     "amount": 500,
     "cash": 391.5,

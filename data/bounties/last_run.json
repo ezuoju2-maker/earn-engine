@@ -1,36 +1,8 @@
 {
-  "ts": "2026-12-30T06:58:33.291Z",
-  "total": 133,
+  "ts": "2026-12-30T07:03:27.087Z",
+  "total": 131,
   "auth": "token",
   "top": [
-    {
-      "ev": 2833.3,
-      "amount": 5000,
-      "cash": 3825,
-      "listed_amount": 5000,
-      "inflated": false,
-      "competition": 1,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $5000] tenstorrent/tt-metal#69121 — [Bounty $5k] Multicore FP32 variance",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4527",
-      "upstream": "tenstorrent/tt-metal#69121"
-    },
-    {
-      "ev": 1530,
-      "amount": 2000,
-      "cash": 1530,
-      "listed_amount": 2000,
-      "inflated": false,
-      "competition": 0,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $2000] tenstorrent/tt-metal#65437 — [Bounty $2,000] Restore OpenVLA exec",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4526",
-      "upstream": "tenstorrent/tt-metal#65437"
-    },
     {
       "ev": 626.4,
       "amount": 500,
@@ -562,6 +534,34 @@
       "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#61 — [BOUNTY][Docs] Simplified Chinese R",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4542",
       "upstream": "liana-banyan/librarian-mcp#61"
+    },
+    {
+      "ev": 61.3,
+      "amount": 100,
+      "cash": 82.8,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 1,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "[Bounty] [BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#6 — [$50 bounty] Kamra + To",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4635",
+      "upstream": "yuzzihe/tongxin-hotel-lock-integration#6"
+    },
+    {
+      "ev": 61.3,
+      "amount": 100,
+      "cash": 82.8,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 1,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "[Bounty] [BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#7 — [$80 bounty] Kamra + To",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4627",
+      "upstream": "yuzzihe/tongxin-hotel-lock-integration#7"
     }
   ]
 }
