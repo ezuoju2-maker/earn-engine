@@ -244,20 +244,34 @@ async function resolveTrueSource(owner, repo, number, depth = 0) {
     own.upstreamState = issue.state;
     own.upstreamAssignee = (issue.assignees || []).length > 0;
   }
-  if (depth >= 2) return own;
+  // If this issue itself is closed or assigned, the listing is not claimable
+  // regardless of what a repost chain downstream says about the amount.
+  const deadHere = (issue.state && issue.state !== 'open') ? 'state:' + issue.state
+    : ((issue.assignees || []).length > 0 ? 'assigned' : null);
+  if (depth >= 2) {
+    if (own) own.deadUpstream = deadHere;
+    return own;
+  }
+  let deeper = null;
   // A repost carries the original link in its body. If it points at a different
   // issue, that issue's number is the authority on the amount.
   const link = ISSUE_LINK.exec(issue.body || '');
   if (link && !(link[1] === owner && link[2] === repo && Number(link[3]) === number)) {
-    const deeper = await resolveTrueSource(link[1], link[2], Number(link[3]), depth + 1);
-    if (deeper) return deeper;
+    deeper = await resolveTrueSource(link[1], link[2], Number(link[3]), depth + 1);
   }
   // Some bots put the real source in the title ("... Solizardking/Crust#766 —").
-  const t = /([\w.-]+)\/([\w.-]+)#(\d+)/.exec(issue.title || '');
-  if (t && (t[1] !== owner || t[2] !== repo || Number(t[3]) !== number)) {
-    const deeper = await resolveTrueSource(t[1], t[2], Number(t[3]), depth + 1);
-    if (deeper) return deeper;
+  if (!deeper) {
+    const t = /([\w.-]+)\/([\w.-]+)#(\d+)/.exec(issue.title || '');
+    if (t && (t[1] !== owner || t[2] !== repo || Number(t[3]) !== number)) {
+      deeper = await resolveTrueSource(t[1], t[2], Number(t[3]), depth + 1);
+    }
   }
+  if (deeper) {
+    // A closed/assigned upstream anywhere in the chain kills the listing.
+    if (!deeper.deadUpstream && deadHere) deeper.deadUpstream = deadHere;
+    return deeper;
+  }
+  if (own) own.deadUpstream = deadHere;
   return own;
 }
 
@@ -273,8 +287,7 @@ async function correctTopAmounts(items) {
     if (!real) return;
     it.real_amount = Number(real.amount.toFixed(2));
     it.real_unit = real.unit;
-    if (real.upstreamState && real.upstreamState !== 'open') it.deadUpstream = 'state:' + real.upstreamState;
-    else if (real.upstreamAssignee) it.deadUpstream = 'assigned';
+    if (real.deadUpstream) it.deadUpstream = real.deadUpstream;
     it.listed_amount = it.amount;
     it.amount = real.amount;
     it.inflated = real.amount < it.listed_amount;
