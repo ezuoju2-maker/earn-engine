@@ -3,560 +3,296 @@
     "ev": 2833.3,
     "amount": 5000,
     "cash": 3825,
-    "listed_amount": 5000,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $5000] tenstorrent/tt-metal#69121 — [Bounty $5k] Multicore FP32 variance",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4527",
-    "upstream": "tenstorrent/tt-metal#69121"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4527"
   },
   {
     "ev": 1530,
     "amount": 2000,
     "cash": 1530,
-    "listed_amount": 2000,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $2000] tenstorrent/tt-metal#65437 — [Bounty $2,000] Restore OpenVLA exec",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4526",
-    "upstream": "tenstorrent/tt-metal#65437"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4526"
   },
   {
     "ev": 626.4,
     "amount": 500,
     "cash": 391.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $500] bad-antics/lateralus-lang#3058 — [bounty] aoc-2024-all-25",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4599",
-    "upstream": "bad-antics/lateralus-lang#3058"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4599"
   },
   {
     "ev": 518.4,
     "amount": 400,
     "cash": 324,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $400] bad-antics/lateralus-lang#3060 — [bounty] package-registry-mvp",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4598",
-    "upstream": "bad-antics/lateralus-lang#3060"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4598"
   },
   {
     "ev": 507.5,
     "amount": 875,
     "cash": 685.13,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $875] zhangjiayang6835-cyber/bounty-plaza#4536 — [Bounty] Bounty P1 (25 ",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4555",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4555"
   },
   {
     "ev": 388.8,
     "amount": 300,
     "cash": 243,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $300] bad-antics/lateralus-lang#3063 — [bounty] lsp-hover-signatures",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4596",
-    "upstream": "bad-antics/lateralus-lang#3063"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4596"
   },
   {
     "ev": 324,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623",
-    "upstream": "bad-antics/lateralus-lang#3242"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623"
   },
   {
     "ev": 324,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3050 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4602",
-    "upstream": "bad-antics/lateralus-lang#3050"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4602"
   },
   {
     "ev": 324,
     "amount": 400,
     "cash": 324,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $400] vivirony955/ShopVerse#42 — Bounty proposal: Indonesia region pack ",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4538",
-    "upstream": "vivirony955/ShopVerse#42"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4538"
   },
   {
     "ev": 259.2,
     "amount": 200,
     "cash": 162,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $200] bad-antics/lateralus-lang#3065 — [bounty] playground-gallery",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4597",
-    "upstream": "bad-antics/lateralus-lang#3065"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4597"
   },
   {
     "ev": 240,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3288 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4628",
-    "upstream": "bad-antics/lateralus-lang#3288"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4628"
   },
   {
     "ev": 228.7,
     "amount": 300,
     "cash": 243,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 2,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $300] bad-antics/lateralus-lang#3280 — [bounty] lsp-hover-signatures",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4630",
-    "upstream": "bad-antics/lateralus-lang#3280"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4630"
   },
   {
     "ev": 202.5,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] laymanzzh/bounty-scout#2 — Bounty Scout 简报 2026-12-27",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4601",
-    "upstream": "laymanzzh/bounty-scout#2"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4601"
   },
   {
     "ev": 202.5,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] laymanzzh/bounty-scout#1 — Bounty Scout 简报 2026-12-27",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4600",
-    "upstream": "laymanzzh/bounty-scout#1"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4600"
   },
   {
     "ev": 202.5,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623"
   },
   {
     "ev": 198.7,
     "amount": 150,
     "cash": 124.2,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": true,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $150] bad-antics/lateralus-lang#3051 — [bounty] rosetta-20",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4603",
-    "upstream": "bad-antics/lateralus-lang#3051"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4603"
   },
   {
     "ev": 162,
     "amount": 200,
     "cash": 162,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619",
-    "upstream": "NoFxAiOS/nofx#1831"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619"
   },
   {
     "ev": 162,
     "amount": 200,
     "cash": 162,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619"
   },
   {
     "ev": 150,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3288 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4628",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4628"
   },
   {
     "ev": 150,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "Bounty Scout 简报 2026-12-27",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/2",
-    "upstream": null
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/2"
   },
   {
     "ev": 150,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "Bounty Scout 简报 2026-12-27",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/1",
-    "upstream": null
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/1"
   },
   {
     "ev": 142.9,
     "amount": 300,
     "cash": 243,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 2,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $300] bad-antics/lateralus-lang#3280 — [bounty] lsp-hover-signatures",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4630",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4630"
   },
   {
     "ev": 124.2,
     "amount": 150,
     "cash": 124.2,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $150] NoFxAiOS/nofx#1735 — [BOUNTY][Docs] English guide: Paper Trading &",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4541",
-    "upstream": "NoFxAiOS/nofx#1735"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4541"
   },
   {
     "ev": 120,
     "amount": 200,
     "cash": 162,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $200] UniflexAI/tinynav#292 — [Bounty] Would desktop GPU benchmarks qual",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4577",
-    "upstream": "UniflexAI/tinynav#292"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4577"
   },
   {
     "ev": 120,
     "amount": 200,
     "cash": 162,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 1,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $200] UniflexAI/tinynav#291 — Unitree Go2 Isaac Sim bounty: is native Wi",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4576",
-    "upstream": "UniflexAI/tinynav#291"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4576"
   },
   {
     "ev": 119.1,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 2,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $250] hashgraph/guardian#7696 — [BOUNTY PROPOSAL] Arabic documentation g",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4540",
-    "upstream": "hashgraph/guardian#7696"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4540"
   },
   {
     "ev": 119.1,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 2,
-    "claimed": true,
-    "ourFork": false,
-    "opire": false,
     "title": "Bounty Scout 简报 2026-12-28",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/7",
-    "upstream": null
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/7"
   },
   {
     "ev": 119.1,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 2,
-    "claimed": true,
-    "ourFork": false,
-    "opire": false,
     "title": "Bounty Scout 简报 2026-12-27",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/3",
-    "upstream": null
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/3"
   },
   {
     "ev": 91.1,
     "amount": 110,
     "cash": 91.08,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $110] titantf/titan#4838 — Contract designer: \"Untitled bounty\", and the",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4624",
-    "upstream": "titantf/titan#4838"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4624"
   },
   {
     "ev": 91.1,
     "amount": 110,
     "cash": 91.08,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $110] titantf/titan#4838 — Contract designer: \"Untitled bounty\", and the",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4624",
-    "upstream": null
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4624"
   },
   {
     "ev": 84.4,
     "amount": 250,
     "cash": 202.5,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 4,
-    "claimed": true,
-    "ourFork": false,
-    "opire": false,
     "title": "Bounty Scout 简报 2026-12-29",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/8",
-    "upstream": null
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/8"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] UniflexAI/tinynav#310 — MPC alternative for the control-node bount",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4592",
-    "upstream": "UniflexAI/tinynav#310"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4592"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] UniflexAI/tinynav#304 — Control bounty: should a PID/MPC replay sc",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4591",
-    "upstream": "UniflexAI/tinynav#304"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4591"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] fastify/fastify#7493 — [Docs + bounty request] Add README.id.md In",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4584",
-    "upstream": "fastify/fastify#7493"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4584"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] fastify/fastify#7476 — [Docs bounty request $100] Runnable validat",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4572",
-    "upstream": "fastify/fastify#7476"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4572"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] urllib3/urllib3#5486 — [Bounty proposal] Simplified Chinese README",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4544",
-    "upstream": "urllib3/urllib3#5486"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4544"
   },
   {
     "ev": 82.8,
     "amount": 100,
     "cash": 82.8,
-    "listed_amount": null,
-    "inflated": false,
     "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
     "title": "[Bounty] [BOUNTY $100] firecrawl/firecrawl#6601 — [BOUNTY][Docs] Arabic README (README.ar",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4539",
-    "upstream": "firecrawl/firecrawl#6601"
-  },
-  {
-    "ev": 62.1,
-    "amount": 75,
-    "cash": 62.1,
-    "listed_amount": null,
-    "inflated": false,
-    "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
-    "title": "[Bounty] [BOUNTY $75] Hobie1Kenobi/agentic-crypto-swarm-prototype#52 — [BOUNTY][Example] ",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4566",
-    "upstream": "Hobie1Kenobi/agentic-crypto-swarm-prototype#52"
-  },
-  {
-    "ev": 62.1,
-    "amount": 75,
-    "cash": 62.1,
-    "listed_amount": null,
-    "inflated": false,
-    "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
-    "title": "[Bounty] [BOUNTY $75] akash-network/website#1498 — [BOUNTY][Docs] Arabic (ar) deployment ",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4554",
-    "upstream": "akash-network/website#1498"
-  },
-  {
-    "ev": 62.1,
-    "amount": 75,
-    "cash": 62.1,
-    "listed_amount": null,
-    "inflated": false,
-    "competition": 0,
-    "claimed": false,
-    "ourFork": false,
-    "opire": false,
-    "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#62 — [BOUNTY][Docs] Arabic (ar) README (",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4552",
-    "upstream": "liana-banyan/librarian-mcp#62"
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4539"
   }
 ]
