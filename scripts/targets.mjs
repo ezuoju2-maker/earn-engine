@@ -67,7 +67,7 @@ async function main() {
   console.log(`scanned ${all.length} (${source}), ${top.length} above EV ${THRESHOLD}`);
   if (process.env.GITHUB_STEP_SUMMARY) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
-      `\n## Bounty radar (${data.ts})\n\n${summary}\n`);
+      `\n## Bounty radar (${new Date().toISOString()})\n\n${summary}\n`);
   }
 
   if (!TOKEN) return;
