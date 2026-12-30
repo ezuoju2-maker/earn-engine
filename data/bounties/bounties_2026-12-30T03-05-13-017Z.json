@@ -1,0 +1,42 @@
+[
+  {
+    "ev": 202.5,
+    "amount": 250,
+    "cash": 202.5,
+    "competition": 0,
+    "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623"
+  },
+  {
+    "ev": 162,
+    "amount": 200,
+    "cash": 162,
+    "competition": 0,
+    "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619"
+  },
+  {
+    "ev": 150,
+    "amount": 250,
+    "cash": 202.5,
+    "competition": 1,
+    "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3288 — [bounty] benchmark-ingest",
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4628"
+  },
+  {
+    "ev": 142.9,
+    "amount": 300,
+    "cash": 243,
+    "competition": 2,
+    "title": "[Bounty] [BOUNTY $300] bad-antics/lateralus-lang#3280 — [bounty] lsp-hover-signatures",
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4630"
+  },
+  {
+    "ev": 91.1,
+    "amount": 110,
+    "cash": 91.08,
+    "competition": 0,
+    "title": "[Bounty] [BOUNTY $110] titantf/titan#4838 — Contract designer: \"Untitled bounty\", and the",
+    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4624"
+  }
+]
