@@ -86,8 +86,8 @@ async function main() {
       '|---:|---:|---:|---:|---|',
       ...top.map(t => `| ${t.ev} | $${t.amount} | $${t.cash} | ${t.competition} | [${t.title.slice(0, 60)}](${t.url}) |`),
       '',
-      '_Updated automatically on every radar runn._'
-    ].join('œn');
+      '_Updated automatically on every radar run._'
+    ].join('\n');
 
     let tracker = null;
     try {
@@ -99,14 +99,14 @@ async function main() {
 
     if (!tracker) {
       try {
-        await api(`/repos/${owner}/${repo}/labels', 'POST', {
+        await api(`/repos/${owner}/${repo}/labels`, 'POST', {
           name: 'bounty-target', color: '0e8a16', description: 'Ranked bounty targets'
         });
       } catch { /* label creation is optional */ }
       try {
-        const created = await api(`/repos/${owner}/${repo}/issues', 'POST', { title, body, labels: ['bounty-target'] });
+        const created = await api(`/repos/${owner}/${repo}/issues`, 'POST', { title, body, labels: ['bounty-target'] });
         console.log('created tracker:', created.html_url);
-      } catch (e){
+      } catch (e) {
         console.log('tracker issue not created:', e.message);
       }
       return;
