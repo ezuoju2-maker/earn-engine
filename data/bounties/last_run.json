@@ -1,6 +1,6 @@
 {
-  "ts": "2026-12-31T11:41:21.795Z",
-  "total": 131,
+  "ts": "2026-12-31T19:05:23.489Z",
+  "total": 132,
   "auth": "token",
   "top": [
     {
@@ -332,6 +332,20 @@
       "listed_amount": null,
       "inflated": false,
       "competition": 2,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "Bounty Scout 简报 2026-12-31",
+      "url": "https://github.com/laymanzzh/bounty-scout/issues/15",
+      "upstream": null
+    },
+    {
+      "ev": 119.1,
+      "amount": 250,
+      "cash": 202.5,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 2,
       "claimed": true,
       "ourFork": false,
       "opire": false,
@@ -548,20 +562,6 @@
       "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#61 — [BOUNTY][Docs] Simplified Chinese R",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4542",
       "upstream": "liana-banyan/librarian-mcp#61"
-    },
-    {
-      "ev": 61.3,
-      "amount": 100,
-      "cash": 82.8,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 1,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#7 — [$80 bounty] Kamra + To",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4627",
-      "upstream": "yuzzihe/tongxin-hotel-lock-integration#7"
     }
   ]
 }
