@@ -1,5 +1,5 @@
 {
-  "ts": "2027-01-01T16:00:07.094Z",
+  "ts": "2027-01-01T22:07:48.972Z",
   "total": 131,
   "auth": "token",
   "top": [
@@ -169,6 +169,20 @@
       "opire": false,
       "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623",
+      "upstream": null
+    },
+    {
+      "ev": 202.5,
+      "amount": 250,
+      "cash": 202.5,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 0,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "Bounty Scout 简报 2027-01-01",
+      "url": "https://github.com/laymanzzh/bounty-scout/issues/17",
       "upstream": null
     },
     {
@@ -548,20 +562,6 @@
       "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#62 — [BOUNTY][Docs] Arabic (ar) README (",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4552",
       "upstream": "liana-banyan/librarian-mcp#62"
-    },
-    {
-      "ev": 62.1,
-      "amount": 75,
-      "cash": 62.1,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 0,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#61 — [BOUNTY][Docs] Simplified Chinese R",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4542",
-      "upstream": "liana-banyan/librarian-mcp#61"
     }
   ]
 }
