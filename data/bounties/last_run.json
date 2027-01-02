@@ -1,6 +1,6 @@
 {
-  "ts": "2027-01-02T02:44:42.737Z",
-  "total": 130,
+  "ts": "2027-01-02T09:39:24.739Z",
+  "total": 128,
   "auth": "token",
   "top": [
     {
@@ -158,34 +158,6 @@
       "upstream": "laymanzzh/bounty-scout#1"
     },
     {
-      "ev": 202.5,
-      "amount": 250,
-      "cash": 202.5,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 0,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623",
-      "upstream": null
-    },
-    {
-      "ev": 202.5,
-      "amount": 250,
-      "cash": 202.5,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 0,
-      "claimed": true,
-      "ourFork": false,
-      "opire": false,
-      "title": "Bounty Scout 简报 2027-01-01",
-      "url": "https://github.com/laymanzzh/bounty-scout/issues/17",
-      "upstream": null
-    },
-    {
       "ev": 198.7,
       "amount": 150,
       "cash": 124.2,
@@ -212,20 +184,6 @@
       "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619",
       "upstream": "NoFxAiOS/nofx#1831"
-    },
-    {
-      "ev": 162,
-      "amount": 200,
-      "cash": 162,
-      "listed_amount": null,
-      "inflated": false,
-      "competition": 0,
-      "claimed": false,
-      "ourFork": false,
-      "opire": false,
-      "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
-      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619",
-      "upstream": null
     },
     {
       "ev": 150,
@@ -338,6 +296,20 @@
       "title": "[Bounty] [BOUNTY $250] hashgraph/guardian#7696 — [BOUNTY PROPOSAL] Arabic documentation g",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4540",
       "upstream": "hashgraph/guardian#7696"
+    },
+    {
+      "ev": 119.1,
+      "amount": 250,
+      "cash": 202.5,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 2,
+      "claimed": true,
+      "ourFork": false,
+      "opire": false,
+      "title": "Bounty Scout 简报 2027-01-01",
+      "url": "https://github.com/laymanzzh/bounty-scout/issues/17",
+      "upstream": null
     },
     {
       "ev": 119.1,
@@ -562,6 +534,34 @@
       "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#62 — [BOUNTY][Docs] Arabic (ar) README (",
       "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4552",
       "upstream": "liana-banyan/librarian-mcp#62"
+    },
+    {
+      "ev": 62.1,
+      "amount": 75,
+      "cash": 62.1,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 0,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "[Bounty] [BOUNTY $75] liana-banyan/librarian-mcp#61 — [BOUNTY][Docs] Simplified Chinese R",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4542",
+      "upstream": "liana-banyan/librarian-mcp#61"
+    },
+    {
+      "ev": 61.3,
+      "amount": 100,
+      "cash": 82.8,
+      "listed_amount": null,
+      "inflated": false,
+      "competition": 1,
+      "claimed": false,
+      "ourFork": false,
+      "opire": false,
+      "title": "[Bounty] [BOUNTY $100] yuzzihe/tongxin-hotel-lock-integration#7 — [$80 bounty] Kamra + To",
+      "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4627",
+      "upstream": "yuzzihe/tongxin-hotel-lock-integration#7"
     }
   ]
 }

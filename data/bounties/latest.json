@@ -88,36 +88,12 @@
     "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4600"
   },
   {
-    "ev": 202.5,
-    "amount": 250,
-    "cash": 202.5,
-    "competition": 0,
-    "title": "[Bounty] [BOUNTY $250] bad-antics/lateralus-lang#3242 — [bounty] benchmark-ingest",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4623"
-  },
-  {
-    "ev": 202.5,
-    "amount": 250,
-    "cash": 202.5,
-    "competition": 0,
-    "title": "Bounty Scout 简报 2027-01-01",
-    "url": "https://github.com/laymanzzh/bounty-scout/issues/17"
-  },
-  {
     "ev": 198.7,
     "amount": 150,
     "cash": 124.2,
     "competition": 0,
     "title": "[Bounty] [BOUNTY $150] bad-antics/lateralus-lang#3051 — [bounty] rosetta-20",
     "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4603"
-  },
-  {
-    "ev": 162,
-    "amount": 200,
-    "cash": 162,
-    "competition": 0,
-    "title": "[Bounty] [BOUNTY $200] NoFxAiOS/nofx#1831 — [BOUNTY提案]PR标题指南简体中文版($50)",
-    "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4619"
   },
   {
     "ev": 162,
@@ -190,6 +166,14 @@
     "competition": 2,
     "title": "[Bounty] [BOUNTY $250] hashgraph/guardian#7696 — [BOUNTY PROPOSAL] Arabic documentation g",
     "url": "https://github.com/zhangjiayang6835-cyber/bounty-plaza/issues/4540"
+  },
+  {
+    "ev": 119.1,
+    "amount": 250,
+    "cash": 202.5,
+    "competition": 2,
+    "title": "Bounty Scout 简报 2027-01-01",
+    "url": "https://github.com/laymanzzh/bounty-scout/issues/17"
   },
   {
     "ev": 119.1,
