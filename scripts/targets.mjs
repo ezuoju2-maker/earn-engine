@@ -52,7 +52,18 @@ async function main() {
     const data = await res.json();
     all = data.targets || [];
   }
-  const top = all.filter(t => t.ev >= THRESHOLD);
+  // The same target can arrive more than once (broker + search mirrors, or a
+  // listing repeated with a stale, uncorrected amount), which produced
+  // duplicate rows in the tracker table. Rank, then keep the highest-EV entry
+  // per URL.
+  const ranked = all.filter(t => t.ev >= THRESHOLD).sort((a, b) => b.ev - a.ev);
+  const seenUrls = new Set();
+  const top = ranked.filter(t => {
+    const key = t.url || t.title;
+    if (seenUrls.has(key)) return false;
+    seenUrls.add(key);
+    return true;
+  });
 
   // 2. snapshot
   const dir = path.join(process.cwd(), 'data', 'bounties');
