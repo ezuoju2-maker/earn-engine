@@ -1,6 +1,6 @@
 {
-  "ts": "2027-01-01T22:07:48.972Z",
-  "total": 131,
+  "ts": "2027-01-02T02:44:42.737Z",
+  "total": 130,
   "auth": "token",
   "top": [
     {
@@ -178,7 +178,7 @@
       "listed_amount": null,
       "inflated": false,
       "competition": 0,
-      "claimed": false,
+      "claimed": true,
       "ourFork": false,
       "opire": false,
       "title": "Bounty Scout 简报 2027-01-01",
